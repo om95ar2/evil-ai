@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evil AI Overlord | Web Terminal</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <style>
+        /* تصميم الواجهة الشريرة */
+        body {
+            background-color: #0a0a0a;
+            color: #ff3333;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .terminal-container {
+            width: 90%;
+            max-width: 700px;
+            background: #000;
+            border: 2px solid #ff0000;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-top: 0;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        .status-bar {
+            font-size: 0.8rem;
+            border-bottom: 1px solid #444;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            color: #888;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: #111;
+            color: #00ff00; /* لون الكتابة أخضر كالهكر */
+            border: 1px solid #444;
+            padding: 15px;
+            box-sizing: border-box;
+            font-size: 1.1rem;
+            outline: none;
+            resize: none;
+        }
+
+        textarea:focus {
+            border-color: #ff0000;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #ff0000;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #aa0000;
+            color: #fff;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        #output {
+            margin-top: 25px;
+            padding: 15px;
+            background: #050505;
+            border: 1px dashed #ff3333;
+            min-height: 80px;
+            word-wrap: break-word;
+            color: #ff9999;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .glitch {
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal-container">
+    <div class="status-bar">SYSTEM: ONLINE | ENCRYPTION: AES-256 | CONNECTION: SECURE</div>
+    <h1 class="glitch">Evil AI Overlord</h1>
+    
+    <textarea id="commandInput" placeholder="أدخل أوامرك الشريرة هنا..."></textarea>
+    
+    <button onclick="processCommand()">EXECUTE PLAN</button>
+    
+    <div id="output">SYSTEM READY. AWAITING MASTER'S COMMAND...</div>
+</div>
+
+<script>
+    // الإعدادات - يجب تغيير رابط كولاب هنا
+    const MASTER_KEY = "EvilAI2024MasterKey";
+    const COLAB_URL = "https://5000-m-s-1gtn9b9gi9xnv-b.europe-west4-0.prod.colab.dev"; 
+
+    async function processCommand() {
+        const input = document.getElementById('commandInput').value;
+        const output = document.getElementById('output');
+        
+        if (!input) {
+            output.innerText = "ERROR: COMMAND CANNOT BE EMPTY!";
+            return;
+        }
+
+        output.innerHTML = "SYSTEM: ENCRYPTING COMMAND...<br>SYSTEM: SENDING TO CLOUD HUB...";
+
+        try {
+            // 1. التشفير بنفس منطق الكود الأصلي
+            const encrypted = CryptoJS.AES.encrypt(input, MASTER_KEY).toString();
+
+            // 2. إرسال الطلب إلى Google Colab
+            const response = await fetch(COLAB_URL, {
+                method: 'POST',
+                body: encrypted,
+                headers: { 
+                    'Content-Type': 'text/plain'
+                }
+            });
+
+            if (!response.ok) throw new Error("Connection Failed");
+
+            const reply = await response.text();
+            
+            // 3. عرض الرد
+            output.innerHTML = "<strong>RESPONSE:</strong><br>" + reply;
+
+        } catch (error) {
+            output.innerHTML = "<span style='color: yellow;'>ERROR: </span> تعذر الاتصال بالعقل. تأكد من تشغيل Google Colab ومن صحة الرابط.";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
